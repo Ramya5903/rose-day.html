@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Love ❤️🌹</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      overflow-x: hidden;
+    }
+    .card {
+      background: rgba(255,255,255,0.97);
+      padding: 40px 30px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+      max-width: 420px;
+      width: 90%;
+      animation: pop 0.9s ease;
+    }
+    @keyframes pop { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    h1 { color: #be123c; margin-bottom: 10px; }
+    p { color: #444; line-height: 1.7; }
+
+    .heart { font-size: 3rem; margin: 15px 0; animation: beat 1.2s infinite; }
+    @keyframes beat { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15)} }
+
+    .btn {
+      margin-top: 22px;
+      padding: 12px 26px;
+      border: none;
+      border-radius: 999px;
+      background: #e11d48;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(225,29,72,.45); }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .question {
+      background: #ffe4e6;
+      padding: 12px 14px;
+      border-radius: 14px;
+      margin: 12px 0;
+      color: #9f1239;
+      font-weight: 600;
+    }
+
+    .petal { position: absolute; top: -50px; animation: fall linear infinite; opacity: .9; }
+    @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+    .signature { margin-top: 18px; font-style: italic; color: #6b7280; }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <div class="card page active" id="page1">
+    <h1>Hey My Love ❤️</h1>
+    <div class="heart">💖</div>
+    <p>I have something special for you…</p>
+    <button class="btn" onclick="openPage('page2')">Click Me My Love 💌</button>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="card page" id="page2">
+    <h1>Just 3 Questions 😊</h1>
+    <p>Answer them honestly from your heart ❤️</p>
+
+    <div class="question">1️⃣ Do you remember our first conversation?</div>
+    <div class="question">2️⃣ What is one thing you love the most about us?</div>
+    <div class="question">3️⃣ Do you see us growing together forever?</div>
+
+    <button class="btn" onclick="openPage('page3')">Next 💕</button>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="card page" id="page3">
+    <h1>Happy Rose Day 🌹</h1>
+    <div class="heart">🌹</div>
+    <p>
+      This rose is not just a flower, it’s my love, care,
+      trust, and all the beautiful moments we share.
+    </p>
+    <p>
+      Thank you for being my happiness, my comfort,
+      and my favorite person every day.
+    </p>
+    <p class="signature">— Forever yours ❤️</p>
+  </div>
+
+  <script>
+    function openPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    const petals = ['🌹','❤️','🌸'];
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.textContent = petals[Math.floor(Math.random() * petals.length)];
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = 4 + Math.random() * 6 + 's';
+      p.style.fontSize = 1.2 + Math.random() * 1.5 + 'rem';
+      document.body.appendChild(p);
+    }
+  </script>
+
+</body>
+</html>
+</html>
